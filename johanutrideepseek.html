@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johanna Bermúdez · Nutricionista</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #F9F9F9; /* off-white */
+            color: #2D4059; /* gris oscuro */
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        /* Colores de marca */
+        .bg-mint { background-color: #A8E6CF; }
+        .bg-coral { background-color: #FFB7B2; }
+        .bg-dark-green { background-color: #4A7C59; }
+        .text-dark { color: #2D4059; }
+        .text-mint { color: #A8E6CF; }
+        .text-coral { color: #FFB7B2; }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-primary {
+            background-color: #FFB7B2;
+            color: #2D4059;
+        }
+        .btn-primary:hover {
+            background-color: #f5a09b;
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background-color: #4A7C59;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #3a6247;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #4A7C59;
+            line-height: 1.2;
+        }
+        .logo span {
+            font-size: 0.9rem;
+            color: #2D4059;
+            font-weight: 400;
+            display: block;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #2D4059;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-menu a:hover {
+            color: #4A7C59;
+        }
+        .lang-switch {
+            background: #A8E6CF;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .header-contact {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #2D4059;
+        }
+        .header-contact i {
+            color: #4A7C59;
+            margin-right: 5px;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #4A7C59;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #A8E6CF 0%, #FFB7B2 100%);
+            color: #2D4059;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .hero-bilingual {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        /* Secciones generales */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #4A7C59;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #FFB7B2;
+            display: block;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Sobre mí */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-img {
+            background: #A8E6CF;
+            border-radius: 50%;
+            width: 100%;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: #4A7C59;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .about-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .about-content p {
+            margin-bottom: 1rem;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            text-align: center;
+            transition: all 0.3s;
+            border-bottom: 5px solid transparent;
+        }
+        .service-card:hover {
+            border-bottom-color: #FFB7B2;
+            transform: translateY(-10px);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: #4A7C59;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Planes / menú ejemplo */
+        .plans {
+            background-color: #eafaf2;
+        }
+        .menu-example {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+        .menu-day {
+            flex: 1 1 200px;
+        }
+        .menu-day h4 {
+            color: #4A7C59;
+            border-bottom: 2px solid #FFB7B2;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .menu-day ul {
+            list-style: none;
+        }
+        .menu-day li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .menu-day i {
+            color: #A8E6CF;
+        }
+
+        /* Testimonios */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.03);
+            position: relative;
+        }
+        .testimonial::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 2rem;
+            color: #A8E6CF;
+            opacity: 0.3;
+        }
+        .testimonial p {
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .testimonial h4 {
+            color: #4A7C59;
+        }
+
+        /* Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+        .blog-img {
+            height: 180px;
+            background: #A8E6CF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A7C59;
+            font-size: 3rem;
+        }
+        .blog-content {
+            padding: 1.5rem;
+        }
+        .blog-content h4 {
+            margin-bottom: 0.5rem;
+        }
+        .blog-content .date {
+            color: #FFB7B2;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Contacto */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info {
+            background: #A8E6CF;
+            padding: 2rem;
+            border-radius: 30px;
+            color: #2D4059;
+        }
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+        .contact-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .contact-info i {
+            font-size: 1.5rem;
+            width: 30px;
+            color: #4A7C59;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-form input, .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-family: 'Open Sans', sans-serif;
+            resize: vertical;
+        }
+        .contact-form button {
+            align-self: flex-start;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2D4059;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .footer-content p {
+            margin: 0.5rem 0;
+        }
+        .social-icons {
+            margin-top: 1rem;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #FFB7B2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-menu {
+                justify-content: center;
+                gap: 1rem;
+            }
+            .header-contact {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-img {
+                width: 250px;
+                margin: 0 auto;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .nav-menu {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>Johanna Bermúdez <span>Nutricionista & Dietista</span></h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobremi">Sobre mí</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li class="lang-switch"><a href="#" style="color:#2D4059;">ES / EN</a></li>
+                </ul>
+                <div class="header-contact">
+                    <span><i class="fas fa-phone-alt"></i> +58 424 253 5918</span>
+                    <span><i class="fas fa-envelope"></i> johannabermudez40@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero section -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-bilingual">
+                    <p style="font-size:1.5rem; font-weight:600;">🍎 Una buena alimentación mejora tu salud, humor y calidad de vida</p>
+                    <p style="font-size:1.2rem;">🥑 Eating healthy improves your health, mood and quality of life</p>
+                </div>
+                <h2>Lic. Johanna Bermúdez</h2>
+                <p>Licenciada en Nutrición & Dietética · Especialista en bienestar integral</p>
+                <a href="#contacto" class="btn btn-primary">Agenda tu consulta</a>
+            </div>
+        </section>
+
+        <!-- Sobre mí -->
+        <section id="sobremi" class="container">
+            <h2 class="section-title">Sobre mí / About me</h2>
+            <div class="about-grid">
+                <div class="about-img">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="about-content">
+                    <h3>Johanna Bermúdez</h3>
+                    <p><strong>Licenciada en Nutrición y Dietética</strong> con más de 10 años de experiencia ayudando a personas a mejorar su salud, estado de ánimo y calidad de vida a través de una alimentación consciente y personalizada.</p>
+                    <p>Mi enfoque integra la ciencia de la nutrición con el bienestar emocional, porque comer bien también mejora el humor. Trabajo con planes adaptados a tus necesidades, metas y estilo de vida.</p>
+                    <p><em>"Eating healthy improves not only your health but also your humor and quality of life."</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios -->
+        <section id="servicios" class="container">
+            <h2 class="section-title">Servicios / Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Diagnóstico Nutricional</h3>
+                    <p>Evaluación completa de tus hábitos, composición corporal y metas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Planes Personalizados</h3>
+                    <p>Menús adaptados a tus gustos, alergias y objetivos, con seguimiento continuo.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Bienestar Emocional</h3>
+                    <p>Relación sana con la comida, mejora del ánimo y hábitos duraderos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-apple-alt"></i></div>
+                    <h3>Menús Ejemplo</h3>
+                    <p>Accede a ejemplos de menús semanales equilibrados y deliciosos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plan de alimentación / menú ejemplo -->
+        <section class="plans">
+            <div class="container">
+                <h2 class="section-title">Plan de diagnóstico nutricional</h2>
+                <div class="menu-example">
+                    <div class="menu-day">
+                        <h4><i class="fas fa-sun"></i> Lunes</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Desayuno: Batido verde + avena</li>
+                            <li><i class="fas fa-check-circle"></i> Almuerzo: Pollo a la plancha con quinoa</li>
+                            <li><i class="fas fa-check-circle"></i> Cena: Crema de calabaza</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4><i class="fas fa-cloud-sun"></i> Martes</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Desayuno: Yogur griego + frutos rojos</li>
+                            <li><i class="fas fa-check-circle"></i> Almuerzo: Salmón al horno con espárragos</li>
+                            <li><i class="fas fa-check-circle"></i> Cena: Ensalada de garbanzos</li>
+                        </ul>
+                    </div>
+                    <div class="menu-day">
+                        <h4><i class="fas fa-cloud-rain"></i> Miércoles</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Desayuno: Tostadas de aguacate</li>
+                            <li><i class="fas fa-check-circle"></i> Almuerzo: Lentejas estofadas</li>
+                            <li><i class="fas fa-check-circle"></i> Cena: Tortilla de espinacas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p><strong>Mejora tu calidad de vida con la ayuda de un profesional</strong></p>
+                    <a href="#contacto" class="btn btn-secondary">Solicita tu plan personalizado</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section class="container">
+            <h2 class="section-title">Testimonios / Testimonials</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p>"Desde que empecé con Johanna, mi energía y ánimo cambiaron por completo. Los planes son deliciosos y fáciles de seguir."</p>
+                    <h4>— María G.</h4>
+                </div>
+                <div class="testimonial">
+                    <p>"No solo bajé de peso, sino que aprendí a comer conscientemente. Mi digestión y humor mejoraron notablemente."</p>
+                    <h4>— Carlos R.</h4>
+                </div>
+                <div class="testimonial">
+                    <p>"Johanna es muy profesional y empática. Sus menús ejemplo me ayudaron a organizarme y disfrutar la comida saludable."</p>
+                    <h4>— Ana L.</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog / Consejos -->
+        <section id="blog" class="container">
+            <h2 class="section-title">Blog & Consejos</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img"><i class="fas fa-carrot"></i></div>
+                    <div class="blog-content">
+                        <span class="date">15 Feb 2026</span>
+                        <h4>5 alimentos que mejoran tu estado de ánimo</h4>
+                        <p>Descubre cómo el plátano, el chocolate negro y otros alimentos pueden aumentar tu bienestar emocional.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><i class="fas fa-clock"></i></div>
+                    <div class="blog-content">
+                        <span class="date">2 Mar 2026</span>
+                        <h4>Organiza tu menú semanal en 30 minutos</h4>
+                        <p>Ahorra tiempo y come saludable con estos sencillos pasos para planificar tus comidas.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"><i class="fas fa-apple-alt"></i></div>
+                    <div class="blog-content">
+                        <span class="date">20 Mar 2026</span>
+                        <h4>Mitos de la nutrición que debes dejar de creer</h4>
+                        <p>¿El pan engorda? ¿La fruta por la noche es mala? Te contamos la verdad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Información de contacto</h3>
+                    <p><i class="fas fa-phone-alt"></i> +58 424 253 5918 (Venezuela)</p>
+                    <p><i class="fas fa-phone-alt"></i> +55 9 4442 2555 (Brasil)</p>
+                    <p><i class="fas fa-envelope"></i> johannabermudez40@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Consulta online / Caracas</p>
+                    <p><i class="fas fa-clock"></i> Lun a Vie 9:00 - 18:00</p>
+                    <div style="margin-top: 2rem;">
+                        <p><strong>Sígueme en redes</strong></p>
+                        <div class="social-icons" style="color:#2D4059;">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Nombre / Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Teléfono / Phone">
+                    <textarea rows="5" placeholder="Mensaje / Message"></textarea>
+                    <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Johanna Bermúdez · Nutrición & Dietética</p>
+            <p>“Una buena alimentación mejora tu salud, humor y calidad de vida”</p>
+            <p>📧 johannabermudez40@gmail.com | 📞 +58 424 253 5918</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
